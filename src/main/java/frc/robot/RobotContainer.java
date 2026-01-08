@@ -7,8 +7,11 @@ package frc.robot;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
 import frc.robot.commands.ExampleCommand;
+import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.Intake;
+import frc.robot.subsystems.LED;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandGenericHID;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -26,6 +29,8 @@ public class RobotContainer {
 
   CommandGenericHID  buttonBoardRight = new CommandGenericHID(2);
   Intake newIntake = new Intake();
+  Elevator newElevator = new Elevator();
+  LED newLED = new LED();
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
@@ -37,6 +42,7 @@ public class RobotContainer {
     // Configure the trigger bindings
     configureBindings();
   }
+
 
   //EndEffector m_EndEffector = new EndEffector(m_Leds);
 
@@ -56,9 +62,13 @@ public class RobotContainer {
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
     //m_driverController.b().whileTrue((newIntake.setRollerMotorPercentOutputAndThenTo0Command(0.3)));
-    m_driverController.a().whileTrue(newIntake.commandGoToAngle(5));
+    //m_driverController.b().onTrue(newIntake.commandGoToAngle(-0.243));  
+    //m_driverController.x().onTrue(newIntake.printepic());  
 
-    buttonBoardRight.button(6).whileTrue((newIntake.setRollerMotorPercentOutputAndThenTo0Command(0.3)));
+    //m_driverController.x().onTrue(newLED.blink()); 
+
+    
+    buttonBoardRight.button(5).onTrue((newLED.blink()));
     
   }
 
@@ -71,4 +81,6 @@ public class RobotContainer {
     // An example command will be run in autonomous
     return Autos.exampleAuto(m_exampleSubsystem);
   }
+
+  
 }
